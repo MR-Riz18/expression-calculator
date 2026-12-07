@@ -1,0 +1,6 @@
+main.exe
+*.exe
+*.o
+*.obj
+build/
+.vscode/ipch/
