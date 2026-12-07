@@ -2,24 +2,25 @@
 
 int main() {
     // Create a 1000x700 window
-    sf::RenderWindow window(sf::VideoMode(1000, 700), "SFML 2.6 Window Test (1000x700)");
+    sf::RenderWindow window(sf::VideoMode({1000, 700}), "SFML 3 Window Test (1000x700)");
     window.setFramerateLimit(60);
 
     // Create a test shape to verify graphics rendering
     sf::CircleShape shape(100.f);
     shape.setFillColor(sf::Color::Green);
-    shape.setOrigin(100.f, 100.f);
-    shape.setPosition(500.f, 350.f); // Center of 1000x700
+    shape.setOrigin({100.f, 100.f});
+    shape.setPosition({500.f, 350.f}); // Center of 1000x700
 
     // Main loop
     while (window.isOpen()) {
-        sf::Event event;
-        while (window.pollEvent(event)) {
-            if (event.type == sf::Event::Closed) {
+        while (const std::optional event = window.pollEvent()) {
+            if (event->is<sf::Event::Closed>()) {
                 window.close();
             }
-            if (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape) {
-                window.close();
+            if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
+                if (keyPressed->code == sf::Keyboard::Key::Escape) {
+                    window.close();
+                }
             }
         }
 
