@@ -18,6 +18,12 @@ A C++ calculator that reads an expression such as `(3 + 5) * 2`, shows its postf
 
 ## Build
 
-1. Install MSYS2, then install SFML 2.6.1 with `pacman -S mingw-w64-ucrt-x86_64-sfml`.
+1. Install MSYS2, then install SFML 3 with `pacman -S mingw-w64-ucrt-x86_64-sfml` (check with `pacman -Si mingw-w64-ucrt-x86_64-sfml` that the version starts with 3).
 2. Open this folder in VS Code.
-3. Press Ctrl+Shift+B to build, then run `.\main.exe`.
+3. Press Ctrl+Shift+B to build, then run `.\main.exe`. The `libsfml-*-3.dll` files must sit next to `main.exe`.
+4. The tree window loads `C:\Windows\Fonts\arial.ttf`. If the numbers do not show, check that path first.
+
+## Tests
+
+- `g++ -std=c++17 test.cpp -o test.exe` then `.\test.exe`: unit tests (stack, postfix, tree, variables, files, layout).
+- `g++ -std=c++17 testsheet.cpp -o testsheet.exe` then `.\testsheet.exe`: the 21-case test table for the report.

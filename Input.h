@@ -1,48 +1,78 @@
 #pragma once
-// Input.h — expression checking (Phase 1). Returns "" if valid, else the exact error message.
 #include <string>
 #include <cctype>
+#include <vector>
 #include "Postfix.h"
+using namespace std;
 
-inline std::string checkExpression(const std::string& expr) {
-    // 1. Empty
+inline string checkExpression(const string &expr){
     bool blank = true;
-    for (char c : expr) if (!std::isspace(static_cast<unsigned char>(c))) { blank = false; break; }
-    if (blank) return "Error: Expression is empty.";
+    for (char c : expr)
+        if (!isspace(static_cast<unsigned char>(c))){
+            blank = false;
+            break;
+        }
+    if (blank)
+        return "Error: Expression is empty.";
 
-    // 2. Bad characters
-    for (char c : expr) {
-        if (!(std::isdigit(static_cast<unsigned char>(c)) || c == '.' || isOperator(c) ||
-              c == '(' || c == ')' || std::isspace(static_cast<unsigned char>(c))))
-            return std::string("Error: Invalid character '") + c + "'.";
+    for (char c : expr){
+        if (!(isdigit(static_cast<unsigned char>(c)) || isalpha(static_cast<unsigned char>(c)) || c == '_' || c == '.' || isOperator(c) ||
+              c == '(' || c == ')' || isspace(static_cast<unsigned char>(c))))
+            return string("Error: Invalid character '") + c + "'.";
     }
 
-    // 3. Brackets
     int depth = 0;
-    for (char c : expr) {
-        if (c == '(') ++depth;
-        else if (c == ')') {
-            if (--depth < 0) return "Error: Closing bracket ')' has no matching '('.";
+    for (char c : expr){
+        if (c == '(')
+            ++depth;
+        else if (c == ')')
+        {
+            if (--depth < 0)
+                return "Error: Closing bracket ')' has no matching '('.";
         }
     }
-    if (depth > 0) return "Error: Opening bracket '(' has no matching ')'.";
+    if (depth > 0)
+        return "Error: Opening bracket '(' has no matching ')'.";
 
-    // 4. Operators (and number/bracket placement)
-    std::string s;
-    for (char c : expr) if (!std::isspace(static_cast<unsigned char>(c))) s += c;
+    vector<string> t = tokenize(expr);
 
-    if (isOperator(s.front())) return std::string("Error: Expression cannot start with operator '") + s.front() + "'.";
-    if (isOperator(s.back()))  return std::string("Error: Expression cannot end with operator '") + s.back() + "'.";
-    for (size_t i = 0; i + 1 < s.size(); ++i) {
-        char a = s[i], b = s[i + 1];
-        if (isOperator(a) && isOperator(b)) return std::string("Error: Two operators in a row: '") + a + b + "'.";
-        if (a == '(' && b == ')') return "Error: Empty brackets '()'.";
-        if (a == '(' && isOperator(b)) return std::string("Error: Operator '") + b + "' right after '('.";
-        if (isOperator(a) && b == ')') return std::string("Error: Operator '") + a + "' right before ')'.";
-        if ((std::isdigit(static_cast<unsigned char>(a)) || a == '.' || a == ')') && b == '(')
+    for (const string &tok : t){
+        if (isNumberStart(tok[0])){
+            int dots = 0;
+            for (char c : tok)
+                if (c == '.')
+                    ++dots;
+            if (dots > 1 || tok == ".")
+                return "Error: Invalid number '" + tok + "'.";
+        }
+    }
+
+    const string &first = t.front();
+    const string &last = t.back();
+    if (first.size() == 1 && isOperator(first[0]))
+        return "Error: Expression cannot start with operator '" + first + "'.";
+    if (last.size() == 1 && isOperator(last[0]))
+        return "Error: Expression cannot end with operator '" + last + "'.";
+
+    for (size_t i = 0; i + 1 < t.size(); ++i){
+        const string &a = t[i];
+        const string &b = t[i + 1];
+        bool aOp = isOperator(a[0]), bOp = isOperator(b[0]);
+        bool aOperand = isOperandToken(a), bOperand = isOperandToken(b);
+        if (aOp && bOp)
+            return "Error: Two operators in a row: '" + a + b + "'.";
+        if (a == "(" && b == ")")
+            return "Error: Empty brackets '()'.";
+        if (a == "(" && bOp)
+            return "Error: Operator '" + b + "' right after '('.";
+        if (aOp && b == ")")
+            return "Error: Operator '" + a + "' right before ')'.";
+        if ((aOperand || a == ")") && b == "(")
             return "Error: Missing operator before '('.";
-        if (a == ')' && (std::isdigit(static_cast<unsigned char>(b)) || b == '.'))
+        if (a == ")" && bOperand)
             return "Error: Missing operator after ')'.";
+        if (aOperand && bOperand)
+            return "Error: Missing operator between '" + a + "' and '" + b + "'.";
     }
     return "";
 }

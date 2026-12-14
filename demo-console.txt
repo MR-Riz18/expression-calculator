@@ -1,0 +1,76 @@
+=== Expression Calculator ===
+1. Enter expression
+2. Help
+3. Exit
+4. Set variable
+5. Show history
+6. Show variables
+7. Show tree for last expression
+Choice: Expression: Valid expression.
+Postfix: 3 5 + 2 * 
+Result: 16
+Inorder:   (3 + 5) * 2
+Preorder:  * + 3 5 2 
+Postorder: 3 5 + 2 * 
+
+=== Expression Calculator ===
+1. Enter expression
+2. Help
+3. Exit
+4. Set variable
+5. Show history
+6. Show variables
+7. Show tree for last expression
+Choice: Expression: Valid expression.
+Postfix: 2 3 4 * + 
+Result: 14
+Inorder:   2 + 3 * 4
+Preorder:  + 2 * 3 4 
+Postorder: 2 3 4 * + 
+
+=== Expression Calculator ===
+1. Enter expression
+2. Help
+3. Exit
+4. Set variable
+5. Show history
+6. Show variables
+7. Show tree for last expression
+Choice: Expression: Valid expression.
+Postfix: 5 0 / 
+Error: Division by zero.
+
+=== Expression Calculator ===
+1. Enter expression
+2. Help
+3. Exit
+4. Set variable
+5. Show history
+6. Show variables
+7. Show tree for last expression
+Choice: Set variable (e.g. x = 5): x = 5
+
+=== Expression Calculator ===
+1. Enter expression
+2. Help
+3. Exit
+4. Set variable
+5. Show history
+6. Show variables
+7. Show tree for last expression
+Choice: Expression: Valid expression.
+Postfix: x 3 + 
+Result: 8
+Inorder:   x + 3
+Preorder:  + x 3 
+Postorder: x 3 + 
+
+=== Expression Calculator ===
+1. Enter expression
+2. Help
+3. Exit
+4. Set variable
+5. Show history
+6. Show variables
+7. Show tree for last expression
+Choice: Goodbye.

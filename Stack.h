@@ -1,6 +1,6 @@
 #pragma once
-// Stack.h — own stack class for infix to postfix conversion (Phase 2: Stack and postfix).
 #include <stdexcept>
+using namespace std;
 
 template <typename T>
 class Stack {
@@ -21,7 +21,7 @@ public:
     void push(const T& value) { topNode = new Node(value, topNode); ++count; }
 
     T pop() {
-        if (isEmpty()) throw std::runtime_error("Stack is empty");
+        if (isEmpty()) throw runtime_error("Stack is empty");
         Node* old = topNode;
         T value = old->data;
         topNode = old->next;
@@ -31,10 +31,14 @@ public:
     }
 
     T& peek() {
-        if (isEmpty()) throw std::runtime_error("Stack is empty");
+        if (isEmpty()) throw runtime_error("Stack is empty");
         return topNode->data;
     }
 
-    bool isEmpty() const { return topNode == nullptr; }
-    int size() const { return count; }
+    bool isEmpty() const { 
+        return topNode == nullptr; 
+    }
+    int size() const { 
+        return count; 
+    }
 };
