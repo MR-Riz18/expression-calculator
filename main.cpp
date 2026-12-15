@@ -1,4 +1,3 @@
-// Expression Calculator — Phases 1-5 (console, postfix, tree, variables, SFML 3 tree window).
 #include <iostream>
 #include <string>
 #include <cstdlib>
@@ -80,7 +79,9 @@ void setVariable(VariableTable &vars, History &history) {
 }
 
 void showLastTree(const vector<string> &lastPostfix, const string &lastExpr) {
-    if (lastPostfix.empty()) { cout << "Error: No expression yet. Use option 1 first.\n\n"; return; }
+    if (lastPostfix.empty()) { 
+        cout << "Error: No expression yet. Use option 1 first.\n\n"; return; 
+    }
     ExpressionTree tree;
     tree.buildTree(lastPostfix);
     cout << "Showing tree for: " << lastExpr << " (close the window or press Esc to continue)\n\n";

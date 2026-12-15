@@ -1,5 +1,4 @@
 #pragma once
-// Value.h — number class with operator overloading (Phase 4: Variables and files).
 #include <iostream>
 #include <sstream>
 #include <stdexcept>

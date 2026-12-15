@@ -1,5 +1,4 @@
 #pragma once
-// TreeDrawer.h — draws the expression tree in the SFML window (Phase 5: SFML drawing). SFML 3 style.
 #include <SFML/Graphics.hpp>
 #include <array>
 #include <iostream>
@@ -11,7 +10,7 @@ using namespace std;
 inline bool loadFont(sf::Font &font) {
     const char *paths[] = {
         "C:\\Windows\\Fonts\\arial.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"   // only used when testing on Linux
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
     };
     for (const char *p : paths)
         if (font.openFromFile(p)) return true;
@@ -19,7 +18,6 @@ inline bool loadFont(sf::Font &font) {
 }
 
 inline void drawTree(sf::RenderTarget &target, const TreeLayout &L, const sf::Font *font) {
-    // 1. Lines first, so circles sit on top of them.
     for (const PlacedNode &p : L.nodes) {
         if (p.parent < 0) continue;
         const PlacedNode &par = L.nodes[p.parent];
@@ -30,7 +28,6 @@ inline void drawTree(sf::RenderTarget &target, const TreeLayout &L, const sf::Fo
         target.draw(line.data(), 2, sf::PrimitiveType::Lines);
     }
 
-    // 2. Circles with the value inside.
     for (const PlacedNode &p : L.nodes) {
         sf::CircleShape circle(L.radius);
         circle.setOrigin({L.radius, L.radius});
@@ -47,7 +44,6 @@ inline void drawTree(sf::RenderTarget &target, const TreeLayout &L, const sf::Fo
             sf::Text text(*font, p.text, static_cast<unsigned>(L.radius * 0.9f));
             text.setFillColor(sf::Color::White);
             sf::FloatRect b = text.getLocalBounds();
-            // Shrink long names/numbers so they stay inside the circle.
             float maxW = L.radius * 1.7f;
             if (b.size.x > maxW) text.setScale({maxW / b.size.x, maxW / b.size.x});
             text.setOrigin({b.position.x + b.size.x / 2.f, b.position.y + b.size.y / 2.f});
@@ -57,7 +53,6 @@ inline void drawTree(sf::RenderTarget &target, const TreeLayout &L, const sf::Fo
     }
 }
 
-// Opens a 1000x700 window and shows the tree until it is closed (Esc or the X button).
 inline void showTree(const ExpressionTree &tree, const string &title) {
     const float W = 1000.f, H = 700.f;
     sf::Font font;
@@ -82,7 +77,6 @@ inline void showTree(const ExpressionTree &tree, const string &title) {
     }
 }
 
-// Saves the picture to a PNG (used for the report screenshot).
 inline bool saveTreePng(const ExpressionTree &tree, const string &file) {
     sf::Font font;
     bool haveFont = loadFont(font);

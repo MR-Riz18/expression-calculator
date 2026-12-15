@@ -1,5 +1,4 @@
 #pragma once
-// ExpressionTree.h — builds and evaluates the expression tree (Phase 3: Tree and evaluation).
 #include <vector>
 #include <string>
 #include <cstdlib>
@@ -21,7 +20,7 @@ class ExpressionTree {
     }
 
     static Value eval(const Node *n, const VariableTable &vars) {
-        if (!n->left && !n->right) {            // leaf: number or variable
+        if (!n->left && !n->right) {    
             char c = n->value[0];
             if (isNameStart(c)) {
                 Value found;
@@ -37,11 +36,10 @@ class ExpressionTree {
             case '+': return l + r;
             case '-': return l - r;
             case '*': return l * r;
-            default:  return l / r;             // '/' (throws on zero)
+            default:  return l / r;
         }
     }
 
-    // Brackets only where precedence needs them, so inorder prints the expression back.
     static string inorderText(const Node *n) {
         if (!n->left && !n->right) return n->value;
         char op = n->value[0];

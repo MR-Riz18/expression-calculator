@@ -1,5 +1,4 @@
 #pragma once
-// VariableTable.h — hash table for variables (Phase 4: Variables and files).
 #include <iostream>
 #include <string>
 #include <vector>
@@ -13,7 +12,7 @@ class VariableTable {
         string name;
         Value value;
     };
-    vector<Entry> buckets[SIZE];   // each bucket is a chain, so equal hashes are fine
+    vector<Entry> buckets[SIZE];
 
     static int hashOf(const string &name) {
         int sum = 0;
@@ -41,7 +40,6 @@ public:
         return n;
     }
 
-    // Debug/inspection: shows every bucket, including empty ones.
     void print() const {
         for (int i = 0; i < SIZE; ++i) {
             cout << "[" << i << "]";
@@ -50,7 +48,6 @@ public:
         }
     }
 
-    // For saving: calls f(name, value) for every entry.
     template <typename F>
     void forEach(F f) const {
         for (int i = 0; i < SIZE; ++i)

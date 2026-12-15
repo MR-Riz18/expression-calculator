@@ -1,5 +1,4 @@
 #pragma once
-// History.h — saves and loads calculation history and variables (Phase 4: Variables and files).
 #include <fstream>
 #include <sstream>
 #include <string>
@@ -16,7 +15,6 @@ public:
     History(const string &h = "history.txt", const string &v = "variables.txt")
         : historyFile(h), variableFile(v) {}
 
-    // Reads both files; missing files are fine (first run).
     void load(VariableTable &vars) {
         lines.clear();
         ifstream hin(historyFile);
@@ -31,7 +29,6 @@ public:
         while (vin >> name >> val) vars.insert(name, Value(val));
     }
 
-    // Appends "expression = result" to memory and file immediately.
     void add(const string &expr, const Value &result) {
         string line = expr + " = " + result.toString();
         lines.push_back(line);
@@ -39,7 +36,6 @@ public:
         out << line << "\n";
     }
 
-    // Rewrites variables.txt from the whole table.
     void saveVariables(const VariableTable &vars) const {
         ofstream out(variableFile);
         out.precision(17);
